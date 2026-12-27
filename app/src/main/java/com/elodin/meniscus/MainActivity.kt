@@ -1,16 +1,20 @@
 package com.elodin.meniscus
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -30,6 +34,7 @@ class MainActivity : ComponentActivity() {
 // Shows what the app can learn about this phone.
 @Composable
 fun DeviceReport() {
+    val context = LocalContext.current
     val view = LocalView.current
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
@@ -69,5 +74,13 @@ fun DeviceReport() {
         Text("Phone: ${Build.MANUFACTURER} ${Build.MODEL}", color = Color.White)
         Text("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})", color = Color.White)
         Text(camera, color = Color.White)
+        Text(
+            "To show the Drop, turn on Meniscus Drop in Accessibility settings. " +
+                "It only draws the Drop. It does not read your screen.",
+            color = Color.White
+        )
+        Button(onClick = {
+            context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }) { Text("Open Accessibility settings") }
     }
 }

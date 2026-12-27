@@ -12,8 +12,8 @@ android {
         applicationId = "com.elodin.meniscus"
         minSdk = 26        // oldest supported: Android 8
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
     }
 
     // Same key on every build, so a new APK installs over the old one.
